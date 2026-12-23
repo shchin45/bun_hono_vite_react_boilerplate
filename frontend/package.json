@@ -6,15 +6,16 @@
   "description": "A desktop application.",
   "author": "Chin Siang Hao",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host",
     "prod": "bun --env-file=.env.production vite --mode production --host",
     "build:dev": "bun --env-file=.env.development --bun vite build --mode dev",
     "build:prod": "bun --env-file=.env.production --bun vite build --mode prod",
+    "build:electron": "bun --env-file=.env.production --bun vite build --mode electron",
     "lint": "eslint .",
     "preview": "vite preview",
-    "electron": "electron electron.js",
-    "pack:win": "electron-builder --win",
-    "pack:linux": "electron-builder --linux"
+    "electron": "bun run build:electron && electron electron.js",
+    "pack:win": "bun run build:electron && electron-builder --win",
+    "pack:linux": "bun run build:electron && electron-builder --linux"
   },
   "dependencies": {
     "hono": "4.10.0",
@@ -61,7 +62,7 @@
     "nodeGypRebuild": false,
     "npmRebuild": false,
     "files": [
-      "dist/**/*",
+      "dist-electron/**/*",
       "electron.js"
     ],
     "compression": "store"

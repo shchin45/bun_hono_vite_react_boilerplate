@@ -21,7 +21,7 @@ app.get(
       info: { title: "Bun Hono API", version: "1.0.0" },
       servers: [
         {
-          url: `http://${Bun.env.HOST}:${Bun.env.PORT}`,
+          url: "/",
           description: Bun.env.DESCRIPTION,
         },
       ],
@@ -33,6 +33,9 @@ app.get(
 app.get("/ui", swaggerUI({ url: "/openapi" }));
 
 const apiRoutes = app.basePath("/api").route("/user", userRoutes);
+
+// Unknown API paths must not fall through to the web page
+app.all("/api/*", (c) => c.json({ code: -1, msg: "Not found" }, 404));
 
 app.get("*", serveStatic({ root: "./frontend/dist" }));
 app.get("*", serveStatic({ path: "./frontend/dist/index.html" }));

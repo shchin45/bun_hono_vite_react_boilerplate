@@ -17,7 +17,7 @@ function createWindow() {
     }
   });
 
-  win.loadFile(path.join(__dirname, 'dist', 'index.html'));
+  win.loadFile(path.join(__dirname, 'dist-electron', 'index.html'));
 }
 
 app.whenReady().then(createWindow);

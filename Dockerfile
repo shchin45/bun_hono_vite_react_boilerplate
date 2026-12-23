@@ -9,10 +9,12 @@ COPY . .
 
 # Install dependencies
 RUN bun install
+RUN cd frontend && bun install
 
 # Set environment variables
 ENV NODE_ENV=production
 ENV TZ=Asia/Kuala_Lumpur
+ENV PORT=5000
 
 # Build frontend
 WORKDIR /app/frontend
