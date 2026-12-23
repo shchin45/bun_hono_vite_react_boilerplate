@@ -2,7 +2,11 @@ import app from "./app";
 import {z} from "zod";
 
 const ServeEnv = z.object({
-  PORT: z.string().regex(/^\d+$/).default("3000").transform(Number),
+  // A blank PORT counts as not set
+  PORT: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z.string().regex(/^\d+$/).default("3000").transform(Number)
+  ),
 });
 const ProcessEnv = ServeEnv.parse(Bun.env);
 

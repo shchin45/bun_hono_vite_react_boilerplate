@@ -19,7 +19,7 @@ function App() {
   }
 
   return (
-    <div style={{ padding: "2rem" }}>
+    <div style={{ padding: "min(2rem, 5vw)" }}>
       <h1>Bun + Hono + React</h1>
       <button onClick={fetchUsers} disabled={loading}>
         {loading ? "Loading..." : "Fetch Users"}
@@ -28,7 +28,7 @@ function App() {
       <textarea
         value={users}
         readOnly
-        style={{ width: "100%", height: "200px", marginTop: "1rem" }}
+        style={{ width: "100%", boxSizing: "border-box", height: "200px", marginTop: "1rem" }}
       />
     </div>
   )

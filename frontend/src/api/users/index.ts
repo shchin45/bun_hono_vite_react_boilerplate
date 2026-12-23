@@ -2,7 +2,13 @@ import { RtnFormatter } from "@schemas/general";
 import type { ApiRoutes } from "@server/app";
 import { hc } from "hono/client";
 
-const API_HOST = import.meta.env.VITE_URL || "http://localhost:3000";
+// Default to the address the page was opened from, so it also works on phones
+// and custom ports. Electron loads from file://, so it needs a full URL.
+const isWebPage =
+  typeof window !== "undefined" && window.location.protocol.startsWith("http");
+const API_HOST =
+  import.meta.env.VITE_URL ||
+  (isWebPage ? window.location.origin : "http://localhost:3000");
 
 const client = hc<ApiRoutes>(API_HOST);
 //console.log(API_HOST);
